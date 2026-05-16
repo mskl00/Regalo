@@ -1,874 +1,443 @@
 <!DOCTYPE html>
 <html lang="it" data-theme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="Buon Compleanno Giulia — Un regalo da vivere tra le Langhe e il Piemonte.">
-  <title>Buon Compleanno, Giulia ✦</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-  <style>
-    /* ─── TOKENS ─────────────────────────────────────────── */
-    :root {
-      --cream:       #FAF7F2;
-      --ivory:       #F4EFE6;
-      --beige:       #E8DDD0;
-      --cipria:      #D5C6B4;
-      --burg:        #6B2D3E;
-      --burg-mid:    #8B3A52;
-      --burg-lt:     #A84F68;
-      --sage:        #74856A;
-      --sage-lt:     #9BAE8E;
-      --gold:        #C2A47E;
-      --champ:       #D4BC9A;
-      --anthr:       #26201D;
-      --warm-g:      #5E564E;
-      --muted:       #9A8C82;
-
-      --bg:          var(--cream);
-      --bg2:         var(--ivory);
-      --bg-card:     #FFFFFF;
-      --t1:          var(--anthr);
-      --t2:          var(--warm-g);
-      --t3:          var(--muted);
-      --border:      rgba(160,140,120,.18);
-      --border-md:   rgba(160,140,120,.32);
-
-      --sh-sm:  0 2px 16px rgba(38,32,29,.07);
-      --sh-md:  0 8px 48px rgba(38,32,29,.10);
-      --sh-lg:  0 20px 80px rgba(38,32,29,.14);
-      --sh-xl:  0 32px 100px rgba(38,32,29,.18);
-
-      --radius-sm: 12px;
-      --radius:    20px;
-      --radius-lg: 28px;
-      --radius-xl: 40px;
-
-      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-      --ease-spring:   cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    [data-theme="dark"] {
-      --bg:       #18111A;
-      --bg2:      #221529;
-      --bg-card:  #2A1B30;
-      --beige:    #3A2840;
-      --cipria:   #4A3558;
-      --t1:       #F0E8F4;
-      --t2:       #BBA8C8;
-      --t3:       #7A6888;
-      --border:   rgba(196,164,200,.12);
-      --border-md:rgba(196,164,200,.24);
-      --burg:     #C2688A;
-      --burg-mid: #D47A98;
-      --gold:     #C4A882;
-      --champ:    #D4BC9A;
-      --sh-sm:  0 2px 16px rgba(0,0,0,.28);
-      --sh-md:  0 8px 48px rgba(0,0,0,.38);
-      --sh-lg:  0 20px 80px rgba(0,0,0,.48);
-      --sh-xl:  0 32px 100px rgba(0,0,0,.54);
-    }
-
-    /* ─── RESET ─────────────────────────────────────────── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-
-    body {
-      font-family: 'Inter', system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--t1);
-      line-height: 1.6;
-      overflow-x: hidden;
-      transition: background .45s ease, color .45s ease;
-    }
-
-    img { display: block; max-width: 100%; }
-    button { font-family: inherit; cursor: pointer; }
-    a { text-decoration: none; color: inherit; }
-
-    /* ─── SCROLLBAR ─────────────────────────────────────── */
-    ::-webkit-scrollbar { width: 5px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: var(--border-md); border-radius: 99px; }
-
-    /* ─── UTIL ───────────────────────────────────────────── */
-    .sr-only { position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0); }
-    .f-display { font-family: 'Cormorant Garamond', Georgia, serif; }
-    .f-head    { font-family: 'Playfair Display', Georgia, serif; }
-
-    /* ─── THEME TOGGLE ───────────────────────────────────── */
-    .theme-btn {
-      position: fixed;
-      top: 18px; right: 18px;
-      z-index: 900;
-      display: flex; align-items: center; gap: 7px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 99px;
-      padding: 8px 16px 8px 12px;
-      font-size: 12px; font-weight: 500;
-      color: var(--t2);
-      box-shadow: var(--sh-sm);
-      transition: box-shadow .3s, transform .2s, background .45s, color .45s, border-color .45s;
-    }
-    .theme-btn:hover { box-shadow: var(--sh-md); transform: translateY(-1px); }
-    .theme-btn svg { width: 15px; height: 15px; stroke: var(--burg); fill: none; stroke-width: 1.8; }
-
-    /* ─── CANVAS CONFETTI ────────────────────────────────── */
-    #c-confetti {
-      position: fixed; inset: 0; pointer-events: none; z-index: 998;
-      display: none;
-    }
-
-    /* ═══════════════════════════════════════════════════════
-       HERO
-    ════════════════════════════════════════════════════════ */
-    .hero {
-      min-height: 100svh;
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      text-align: center;
-      padding: 100px 24px 80px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    /* subtle grain texture overlay */
-    .hero::before {
-      content: '';
-      position: absolute; inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-      background-repeat: repeat;
-      pointer-events: none;
-      opacity: .6;
-    }
-
-    .hero-glow {
-      position: absolute;
-      width: 700px; height: 700px;
-      top: 50%; left: 50%;
-      transform: translate(-50%, -58%);
-      background: radial-gradient(ellipse at center,
-        rgba(107,45,62,.10) 0%,
-        rgba(196,164,126,.06) 40%,
-        transparent 70%);
-      pointer-events: none;
-      animation: glowPulse 6s ease-in-out infinite;
-    }
-
-    @keyframes glowPulse {
-      0%,100% { opacity: 1; transform: translate(-50%,-58%) scale(1); }
-      50%      { opacity: .7; transform: translate(-50%,-58%) scale(1.08); }
-    }
-
-    /* Dot grid */
-    .hero-dots {
-      position: absolute; inset: 0;
-      background-image: radial-gradient(circle, var(--cipria) 1px, transparent 1px);
-      background-size: 28px 28px;
-      opacity: .4;
-      mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 30%, transparent 100%);
-      pointer-events: none;
-      transition: opacity .45s;
-    }
-    [data-theme="dark"] .hero-dots { opacity: .18; }
-
-    /* Hills SVG */
-    .hero-hills {
-      position: absolute; bottom: 0; left: 0; right: 0;
-      width: 100%; height: auto;
-      opacity: .12;
-      pointer-events: none;
-      transition: opacity .45s;
-    }
-    [data-theme="dark"] .hero-hills { opacity: .08; }
-
-    .hero-body {
-      position: relative; z-index: 1;
-      max-width: 640px;
-      animation: fadeInUp .9s var(--ease-out-expo) both;
-    }
-
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 99px;
-      padding: 7px 18px;
-      font-size: 11px; font-weight: 600;
-      letter-spacing: .16em; text-transform: uppercase;
-      color: var(--burg);
-      box-shadow: var(--sh-sm);
-      margin-bottom: 36px;
-      animation: fadeInDown .8s var(--ease-out-expo) both;
-    }
-    .hero-badge-dot {
-      width: 5px; height: 5px;
-      border-radius: 50%; background: var(--burg);
-      animation: badgePulse 2.4s ease-in-out infinite;
-    }
-    @keyframes badgePulse {
-      0%,100% { transform: scale(1); opacity: 1; }
-      50%      { transform: scale(1.5); opacity: .6; }
-    }
-
-    .hero-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-weight: 300;
-      font-size: clamp(3.8rem, 11vw, 7.5rem);
-      line-height: 1.0;
-      letter-spacing: -.025em;
-      color: var(--t1);
-      margin-bottom: 4px;
-      animation: fadeInUp .9s var(--ease-out-expo) .05s both;
-    }
-    .hero-title em {
-      font-style: italic;
-      color: var(--burg);
-    }
-
-    .hero-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-weight: 300;
-      font-size: clamp(4rem, 13vw, 8.5rem);
-      line-height: 1.0;
-      letter-spacing: -.03em;
-      color: var(--burg);
-      font-style: italic;
-      margin-bottom: 28px;
-      animation: fadeInUp .9s var(--ease-out-expo) .1s both;
-    }
-
-    .hero-rule {
-      display: flex; align-items: center; justify-content: center;
-      gap: 14px; margin-bottom: 28px;
-      animation: fadeInUp .9s var(--ease-out-expo) .18s both;
-    }
-    .hero-rule-line {
-      width: 56px; height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    }
-    .hero-rule-glyph {
-      font-size: 13px; color: var(--gold); line-height: 1;
-    }
-
-    .hero-sub {
-      font-size: clamp(.95rem, 2.5vw, 1.15rem);
-      color: var(--t2); font-weight: 300; line-height: 1.75;
-      max-width: 420px; margin: 0 auto 52px;
-      animation: fadeInUp .9s var(--ease-out-expo) .24s both;
-    }
-
-    .hero-cta {
-      animation: fadeInUp .9s var(--ease-out-expo) .32s both;
-    }
-
-    .btn-primary {
-      display: inline-flex; align-items: center; gap: 10px;
-      background: var(--burg);
-      color: #FDF9F5;
-      border: none;
-      border-radius: 99px;
-      padding: 17px 38px;
-      font-size: 14px; font-weight: 600;
-      letter-spacing: .04em;
-      box-shadow: 0 8px 32px rgba(107,45,62,.28);
-      transition: background .3s, transform .25s var(--ease-spring), box-shadow .3s;
-    }
-    .btn-primary:hover {
-      background: var(--burg-mid);
-      transform: translateY(-3px) scale(1.02);
-      box-shadow: 0 14px 48px rgba(107,45,62,.38);
-    }
-    .btn-primary:active { transform: translateY(0) scale(.98); }
-    .btn-primary svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2; transition: transform .3s; }
-    .btn-primary:hover svg { transform: translateY(3px); }
-
-    .hero-scroll {
-      position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
-      display: flex; flex-direction: column; align-items: center; gap: 8px;
-      color: var(--t3); font-size: 10px; letter-spacing: .14em; text-transform: uppercase;
-      animation: fadeIn 1.6s ease 1.2s both;
-    }
-    .hero-scroll-line {
-      width: 1px; height: 38px;
-      background: linear-gradient(to bottom, var(--gold), transparent);
-      animation: scrollAnim 2.2s ease-in-out infinite;
-    }
-    @keyframes scrollAnim {
-      0%,100% { transform: scaleY(1); opacity: .9; }
-      50%      { transform: scaleY(.6); opacity: .3; }
-    }
-
-    /* ═══════════════════════════════════════════════════════
-       INTRO
-    ════════════════════════════════════════════════════════ */
-    .intro {
-      padding: 100px 24px 80px;
-      max-width: 660px; margin: 0 auto;
-      text-align: center;
-    }
-
-    .label-chip {
-      display: inline-block;
-      font-size: 10.5px; font-weight: 700;
-      letter-spacing: .2em; text-transform: uppercase;
-      color: var(--burg);
-      margin-bottom: 22px;
-    }
-
-    .intro-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2rem, 5vw, 3.2rem);
-      font-weight: 400; line-height: 1.28;
-      color: var(--t1); margin-bottom: 28px;
-    }
-    .intro-title em { font-style: italic; color: var(--burg); }
-
-    .intro-p {
-      font-size: 1.02rem; color: var(--t2);
-      font-weight: 300; line-height: 1.82;
-      margin-bottom: 12px;
-    }
-    .intro-p strong { color: var(--t1); font-weight: 500; }
-
-    .intro-ornament {
-      display: flex; align-items: center; justify-content: center;
-      gap: 12px; margin: 40px auto;
-    }
-    .intro-ornament-line {
-      flex: 1; max-width: 80px; height: 1px;
-      background: var(--border-md);
-    }
-    .intro-ornament-glyph { color: var(--gold); font-size: 16px; }
-
-    .intro-highlight {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.2rem, 3vw, 1.5rem);
-      font-style: italic; color: var(--burg); line-height: 1.5;
-    }
-
-    /* ═══════════════════════════════════════════════════════
-       EXPERIENCES SECTION
-    ════════════════════════════════════════════════════════ */
-    .section-exp {
-      padding: 20px 20px 110px;
-      max-width: 1160px; margin: 0 auto;
-    }
-
-    .section-head {
-      text-align: center; margin-bottom: 64px;
-    }
-
-    .section-head-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.9rem, 4.5vw, 2.8rem);
-      font-weight: 400; line-height: 1.18;
-      color: var(--t1); margin-bottom: 14px;
-    }
-
-    .section-head-sub {
-      font-size: .98rem; color: var(--t3);
-      font-style: italic; font-weight: 300;
-    }
-
-    /* Grid */
-    .exp-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 28px;
-    }
-    @media (min-width: 580px) {
-      .exp-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (min-width: 900px) {
-      .exp-grid { grid-template-columns: repeat(3, 1fr); }
-    }
-
-    /* ─── CARD ─────────────────────────────────────────── */
-    .exp-card {
-      background: var(--bg-card);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      border: 1px solid var(--border);
-      box-shadow: var(--sh-md);
-      cursor: pointer;
-      transition:
-        transform .4s var(--ease-out-expo),
-        box-shadow .4s ease,
-        opacity .4s ease,
-        border-color .3s ease;
-      position: relative;
-      will-change: transform;
-    }
-    .exp-card:hover {
-      transform: translateY(-8px) scale(1.01);
-      box-shadow: var(--sh-lg);
-    }
-    .exp-card:active { transform: translateY(-2px) scale(.99); }
-
-    .exp-card.is-selected {
-      border-color: var(--burg);
-      box-shadow: 0 0 0 2px var(--burg), var(--sh-lg);
-    }
-    .exp-card.is-dimmed {
-      opacity: .45;
-      transform: none !important;
-      pointer-events: none;
-    }
-
-    /* Image */
-    .card-img-wrap {
-      position: relative; height: 228px; overflow: hidden;
-    }
-    .card-img {
-      width: 100%; height: 100%; object-fit: cover;
-      transition: transform .65s var(--ease-out-expo);
-    }
-    .exp-card:hover .card-img { transform: scale(1.07); }
-
-    .card-img-fallback {
-      position: absolute; inset: 0;
-      display: none;
-      align-items: center; justify-content: center;
-      font-size: 56px;
-    }
-
-    .card-img-overlay {
-      position: absolute; inset: 0;
-      background: linear-gradient(to bottom, transparent 40%, rgba(26,18,24,.38) 100%);
-    }
-
-    /* Selected pill on image */
-    .card-sel-pill {
-      position: absolute; top: 14px; right: 14px;
-      background: var(--burg); color: #FDF9F5;
-      border-radius: 99px; padding: 5px 13px;
-      font-size: 10.5px; font-weight: 700;
-      letter-spacing: .1em; text-transform: uppercase;
-      opacity: 0; transform: translateY(-6px) scale(.9);
-      transition: opacity .3s, transform .3s var(--ease-spring);
-      pointer-events: none;
-    }
-    .exp-card.is-selected .card-sel-pill {
-      opacity: 1; transform: translateY(0) scale(1);
-    }
-
-    /* Body */
-    .card-body {
-      padding: 22px 22px 24px;
-    }
-
-    .card-tags {
-      display: flex; flex-wrap: wrap; gap: 5px;
-      margin-bottom: 14px;
-    }
-    .tag {
-      font-size: 9.5px; font-weight: 700;
-      letter-spacing: .14em; text-transform: uppercase;
-      padding: 4px 10px; border-radius: 99px;
-      background: var(--beige); color: var(--t2);
-      border: 1px solid var(--border);
-      transition: background .3s, color .3s;
-    }
-    .tag-a {
-      background: rgba(107,45,62,.09);
-      color: var(--burg);
-      border-color: rgba(107,45,62,.18);
-    }
-    [data-theme="dark"] .tag { background: var(--cipria); }
-    [data-theme="dark"] .tag-a { background: rgba(194,104,138,.14); }
-
-    .card-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.18rem; font-weight: 500; line-height: 1.28;
-      color: var(--t1); margin-bottom: 10px;
-    }
-
-    .card-desc {
-      font-size: .86rem; color: var(--t2);
-      font-weight: 300; line-height: 1.68;
-      margin-bottom: 18px;
-    }
-
-    .card-meta {
-      display: flex; align-items: center; gap: 5px;
-      font-size: 11.5px; color: var(--t3); font-weight: 500;
-      margin-bottom: 18px;
-    }
-    .card-meta svg {
-      width: 12px; height: 12px;
-      stroke: var(--burg); fill: none; stroke-width: 2; flex-shrink: 0;
-    }
-
-    .btn-outline {
-      display: flex; align-items: center; justify-content: center; gap: 7px;
-      width: 100%;
-      padding: 13px 20px;
-      background: transparent;
-      color: var(--burg);
-      border: 1.5px solid var(--burg);
-      border-radius: 99px;
-      font-size: 12.5px; font-weight: 600;
-      letter-spacing: .04em;
-      transition: background .28s, color .28s, transform .2s;
-    }
-    .btn-outline:hover {
-      background: var(--burg); color: #FDF9F5;
-      transform: translateY(-1px);
-    }
-    .btn-outline svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; }
-
-    /* ═══════════════════════════════════════════════════════
-       MODAL
-    ════════════════════════════════════════════════════════ */
-    .modal-overlay {
-      position: fixed; inset: 0;
-      background: rgba(18,10,20,.65);
-      backdrop-filter: blur(10px) saturate(1.2);
-      z-index: 500;
-      opacity: 0; visibility: hidden;
-      transition: opacity .4s ease, visibility .4s ease;
-    }
-    .modal-overlay.open { opacity: 1; visibility: visible; }
-
-    .modal {
-      position: fixed;
-      left: 0; right: 0; bottom: 0;
-      background: var(--bg);
-      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-      max-height: 92svh;
-      overflow-y: auto;
-      z-index: 501;
-      transform: translateY(100%);
-      transition: transform .52s var(--ease-out-expo);
-      overscroll-behavior: contain;
-    }
-    .modal-overlay.open .modal { transform: translateY(0); }
-
-    @media (min-width: 768px) {
-      .modal {
-        top: 50%; bottom: auto; left: 50%; right: auto;
-        width: min(680px, 94vw);
-        transform: translate(-50%, -44%) scale(.97);
-        border-radius: var(--radius-lg);
-        max-height: 90svh;
-        opacity: 0;
-        transition:
-          transform .52s var(--ease-out-expo),
-          opacity .4s ease;
-      }
-      .modal-overlay.open .modal {
-        transform: translate(-50%, -50%) scale(1);
-        opacity: 1;
-      }
-    }
-
-    .modal-drag {
-      width: 40px; height: 4px;
-      background: var(--border-md); border-radius: 99px;
-      margin: 14px auto 0;
-    }
-    @media (min-width: 768px) { .modal-drag { display: none; } }
-
-    .modal-img-wrap {
-      height: 270px; overflow: hidden;
-      margin: 14px 14px 0; border-radius: var(--radius);
-    }
-    @media (min-width: 768px) { .modal-img-wrap { height: 300px; } }
-
-    .modal-img {
-      width: 100%; height: 100%; object-fit: cover;
-      transition: transform .5s ease;
-    }
-
-    .modal-body { padding: 26px 26px 44px; }
-    @media (max-width: 400px) { .modal-body { padding: 20px 18px 40px; } }
-
-    .modal-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 16px; }
-
-    .modal-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.5rem, 4.5vw, 2.1rem);
-      font-weight: 500; line-height: 1.2;
-      color: var(--t1); margin-bottom: 10px;
-    }
-
-    .modal-loc {
-      display: flex; align-items: center; gap: 6px;
-      font-size: 12.5px; color: var(--t3); font-weight: 500;
-      margin-bottom: 22px;
-    }
-    .modal-loc svg {
-      width: 13px; height: 13px;
-      stroke: var(--burg); fill: none; stroke-width: 2;
-    }
-
-    .modal-desc {
-      font-size: 1rem; color: var(--t2);
-      font-weight: 300; line-height: 1.78;
-      margin-bottom: 26px;
-    }
-
-    .modal-section-label {
-      font-size: 10px; font-weight: 700;
-      letter-spacing: .2em; text-transform: uppercase;
-      color: var(--burg); margin-bottom: 13px;
-    }
-
-    .modal-includes { margin-bottom: 24px; }
-    .modal-includes ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
-    .modal-includes li {
-      display: flex; align-items: baseline; gap: 10px;
-      font-size: .9rem; color: var(--t2); line-height: 1.55;
-    }
-    .modal-includes li::before {
-      content: '';
-      width: 5px; height: 5px; border-radius: 50%;
-      background: var(--gold); flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    .modal-suitable {
-      background: var(--bg2);
-      border-radius: var(--radius-sm);
-      padding: 16px 18px;
-      margin-bottom: 22px;
-      border: 1px solid var(--border);
-    }
-    .modal-suitable-text {
-      font-size: .88rem; color: var(--t2);
-      font-style: italic; line-height: 1.55;
-    }
-
-    .modal-note {
-      background: var(--beige);
-      border-left: 3px solid var(--gold);
-      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-      padding: 11px 14px;
-      font-size: .82rem; color: var(--t3); line-height: 1.5;
-      margin-bottom: 24px;
-    }
-    [data-theme="dark"] .modal-note { background: var(--cipria); }
-
-    .modal-actions {
-      display: flex; flex-direction: column; gap: 11px;
-    }
-
-    .btn-confirm {
-      display: flex; align-items: center; justify-content: center; gap: 9px;
-      width: 100%;
-      padding: 17px 28px;
-      background: var(--burg); color: #FDF9F5;
-      border: none; border-radius: 99px;
-      font-size: 14.5px; font-weight: 600; letter-spacing: .04em;
-      box-shadow: 0 8px 32px rgba(107,45,62,.28);
-      transition: background .3s, transform .25s var(--ease-spring), box-shadow .3s;
-    }
-    .btn-confirm:hover {
-      background: var(--burg-mid);
-      transform: translateY(-2px);
-      box-shadow: 0 12px 44px rgba(107,45,62,.38);
-    }
-    .btn-confirm:active { transform: translateY(0); }
-    .btn-confirm:disabled { opacity: .5; pointer-events: none; }
-
-    .btn-ghost {
-      display: flex; align-items: center; justify-content: center; gap: 7px;
-      width: 100%;
-      padding: 15px 28px;
-      background: transparent; color: var(--t2);
-      border: 1px solid var(--border-md); border-radius: 99px;
-      font-size: 13px; font-weight: 500;
-      transition: border-color .3s, color .3s, transform .2s;
-    }
-    .btn-ghost:hover { border-color: var(--t2); color: var(--t1); transform: translateY(-1px); }
-
-    /* ═══════════════════════════════════════════════════════
-       CONFIRMATION
-    ════════════════════════════════════════════════════════ */
-    .confirm-section {
-      display: none;
-      min-height: 80svh;
-      flex-direction: column;
-      align-items: center; justify-content: center;
-      text-align: center;
-      padding: 80px 24px 100px;
-      position: relative; overflow: hidden;
-    }
-    .confirm-section.visible { display: flex; }
-
-    .confirm-bg-glow {
-      position: absolute;
-      width: 600px; height: 600px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(107,45,62,.08), transparent 68%);
-      top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-    }
-
-    .confirm-inner { position: relative; z-index: 1; max-width: 540px; }
-
-    .confirm-icon {
-      font-size: 52px; margin-bottom: 28px;
-      animation: bounceIn .7s var(--ease-spring) both;
-    }
-
-    .confirm-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.8rem, 9vw, 5rem);
-      font-weight: 300; line-height: 1.05;
-      color: var(--t1); margin-bottom: 6px;
-      animation: fadeInUp .7s var(--ease-out-expo) .15s both;
-    }
-    .confirm-title em { font-style: italic; color: var(--burg); }
-
-    .confirm-sub {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.35rem; font-style: italic;
-      color: var(--t2); margin-bottom: 48px;
-      animation: fadeInUp .7s var(--ease-out-expo) .25s both;
-    }
-
-    .confirm-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 30px;
-      margin-bottom: 32px;
-      box-shadow: var(--sh-md);
-      animation: fadeInUp .7s var(--ease-out-expo) .35s both;
-    }
-    .confirm-card-label {
-      font-size: 10px; font-weight: 700;
-      letter-spacing: .2em; text-transform: uppercase;
-      color: var(--burg); margin-bottom: 12px;
-    }
-    .confirm-card-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.45rem; font-weight: 500;
-      color: var(--t1); margin-bottom: 7px;
-    }
-    .confirm-card-loc {
-      font-size: 13px; color: var(--t3);
-    }
-
-    .confirm-msg {
-      font-size: 1rem; color: var(--t2);
-      font-weight: 300; line-height: 1.75;
-      margin-bottom: 20px;
-      animation: fadeInUp .7s var(--ease-out-expo) .45s both;
-    }
-
-    .confirm-closing {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.3rem; font-style: italic;
-      color: var(--gold);
-      animation: fadeInUp .7s var(--ease-out-expo) .55s both;
-    }
-
-    /* ═══════════════════════════════════════════════════════
-       FOOTER
-    ════════════════════════════════════════════════════════ */
-    .footer {
-      padding: 56px 24px 48px;
-      text-align: center;
-      border-top: 1px solid var(--border);
-    }
-    .footer-quote {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.08rem; font-style: italic;
-      color: var(--t3); line-height: 1.65;
-      max-width: 380px; margin: 0 auto 18px;
-    }
-    .footer-glyph { color: var(--burg); font-size: 18px; }
-
-    /* ─── KEYFRAMES ─────────────────────────────────────── */
-    @keyframes fadeInDown {
-      from { opacity: 0; transform: translateY(-18px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; } to { opacity: 1; }
-    }
-    @keyframes bounceIn {
-      0%  { opacity: 0; transform: scale(0.3); }
-      50% { transform: scale(1.15); }
-      80% { transform: scale(0.92); }
-      100%{ opacity: 1; transform: scale(1); }
-    }
-
-    /* ─── REDUCED MOTION ─────────────────────────────────── */
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Buon Compleanno Giulia — Un regalo da vivere nelle Langhe.">
+<title>Happy Birthday, Giulia ✦</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ── TOKENS ── */
+:root{
+  --bg:#FAF7F2;--bg2:#F2EDE4;--bgc:#FFFFFF;
+  --burg:#5C2233;--burg2:#7A3047;--burg3:#9B4060;
+  --gold:#B8935A;--champ:#D4BC9A;--champ2:#EAD9BE;
+  --sage:#6E7F65;--sage2:#8FA382;
+  --t1:#221A18;--t2:#5A4E48;--t3:#9A8C84;
+  --br:rgba(140,110,90,.13);--br2:rgba(140,110,90,.25);
+  --s1:0 2px 12px rgba(60,30,20,.06);
+  --s2:0 8px 40px rgba(60,30,20,.10);
+  --s3:0 20px 70px rgba(60,30,20,.14);
+  --r:16px;--r2:24px;--r3:36px;
+  --expo:cubic-bezier(.16,1,.3,1);--spring:cubic-bezier(.34,1.56,.64,1);
+}
+[data-theme=dark]{
+  --bg:#120B0F;--bg2:#1B1019;--bgc:#231429;
+  --burg:#C2688A;--burg2:#D47898;--burg3:#E890AC;
+  --gold:#C8A870;--champ:#D4BC9A;--champ2:#38261C;
+  --sage:#7A9070;--sage2:#92A882;
+  --t1:#F0E8EC;--t2:#BCA8B2;--t3:#7E6878;
+  --br:rgba(200,160,180,.10);--br2:rgba(200,160,180,.20);
+  --s1:0 2px 12px rgba(0,0,0,.32);--s2:0 8px 40px rgba(0,0,0,.42);--s3:0 20px 70px rgba(0,0,0,.52);
+}
+
+/* ── RESET ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--t1);line-height:1.6;overflow-x:hidden;transition:background .4s,color .4s}
+img{display:block;max-width:100%}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+a{color:inherit;text-decoration:none}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-thumb{background:var(--br2);border-radius:99px}
+.fd{font-family:'Cormorant Garamond',Georgia,serif}
+.fh{font-family:'Playfair Display',Georgia,serif}
+
+/* ── THEME BTN ── */
+#themeBtn{
+  position:fixed;top:16px;right:16px;z-index:800;
+  display:flex;align-items:center;gap:6px;
+  background:var(--bgc);border:1px solid var(--br);border-radius:99px;
+  padding:7px 14px 7px 10px;font-size:11px;font-weight:500;color:var(--t2);
+  box-shadow:var(--s1);transition:box-shadow .25s,transform .2s,background .4s,border-color .4s;
+}
+#themeBtn:hover{box-shadow:var(--s2);transform:translateY(-1px)}
+#themeBtn svg{width:14px;height:14px;stroke:var(--burg);fill:none;stroke-width:2}
+
+/* ── CONFETTI ── */
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:990;display:none}
+
+/* ══════════════ HERO ══════════════ */
+.hero{
+  min-height:100svh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:100px 24px 80px;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23f)' opacity='.032'/%3E%3C/svg%3E");
+  background-repeat:repeat;
+}
+.hero-glow{
+  position:absolute;width:800px;height:800px;border-radius:50%;pointer-events:none;
+  top:50%;left:50%;transform:translate(-50%,-55%);
+  background:radial-gradient(ellipse,rgba(92,34,51,.09) 0%,rgba(184,147,90,.04) 40%,transparent 68%);
+  animation:glowBreath 7s ease-in-out infinite;
+}
+@keyframes glowBreath{0%,100%{opacity:1;transform:translate(-50%,-55%) scale(1)}50%{opacity:.6;transform:translate(-50%,-55%) scale(1.12)}}
+
+.hero-dots{
+  position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle,var(--champ) 1px,transparent 1px);
+  background-size:26px 26px;opacity:.32;
+  -webkit-mask-image:radial-gradient(ellipse 65% 68% at 50% 50%,#000 20%,transparent 100%);
+  mask-image:radial-gradient(ellipse 65% 68% at 50% 50%,#000 20%,transparent 100%);
+  transition:opacity .4s;
+}
+[data-theme=dark] .hero-dots{opacity:.10}
+
+.hero-hills{
+  position:absolute;bottom:0;left:0;right:0;width:100%;pointer-events:none;
+  opacity:.09;transition:opacity .4s;color:var(--t1);
+}
+[data-theme=dark] .hero-hills{opacity:.06}
+
+.hero-inner{position:relative;z-index:1;max-width:580px}
+
+.hero-badge{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--bgc);border:1px solid var(--br);border-radius:99px;
+  padding:6px 17px;margin-bottom:30px;
+  font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--burg);box-shadow:var(--s1);
+  animation:fadeDown .9s var(--expo) both;
+}
+.badge-pip{width:5px;height:5px;border-radius:50%;background:var(--burg);animation:pip 2.6s ease-in-out infinite}
+@keyframes pip{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(1.7)}}
+
+.hero-title{
+  font-family:'Cormorant Garamond',serif;font-weight:300;
+  font-size:clamp(3.4rem,10vw,6.6rem);line-height:1.0;
+  letter-spacing:-.022em;color:var(--t1);margin-bottom:2px;
+  animation:fadeUp .9s var(--expo) .07s both;
+}
+.hero-name{
+  font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;
+  font-size:clamp(4rem,12vw,7.8rem);line-height:1.0;
+  letter-spacing:-.03em;color:var(--burg);margin-bottom:22px;
+  animation:fadeUp .9s var(--expo) .12s both;
+}
+.hero-rule{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  margin-bottom:22px;animation:fadeUp .9s var(--expo) .19s both;
+}
+.hrl{width:52px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.hrg{font-size:12px;color:var(--gold)}
+
+.hero-sub{
+  font-size:clamp(.92rem,2.3vw,1.08rem);color:var(--t2);font-weight:300;
+  line-height:1.78;max-width:390px;margin:0 auto 42px;
+  animation:fadeUp .9s var(--expo) .23s both;
+}
+.hero-cta{animation:fadeUp .9s var(--expo) .31s both}
+
+.btn-primary{
+  display:inline-flex;align-items:center;gap:9px;
+  background:var(--burg);color:#FDF9F5;
+  border-radius:99px;padding:16px 36px;
+  font-size:13.5px;font-weight:600;letter-spacing:.04em;
+  box-shadow:0 8px 28px rgba(92,34,51,.28);
+  transition:background .28s,transform .22s var(--spring),box-shadow .28s;
+}
+.btn-primary:hover{background:var(--burg2);transform:translateY(-3px) scale(1.02);box-shadow:0 14px 42px rgba(92,34,51,.36)}
+.btn-primary:active{transform:translateY(0) scale(.98)}
+.btn-primary svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;transition:transform .25s}
+.btn-primary:hover svg{transform:translateY(3px)}
+
+.hero-scroll{
+  position:absolute;bottom:26px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:7px;
+  color:var(--t3);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
+  animation:fadeIn 2s ease 1.5s both;
+}
+.scroll-line{
+  width:1px;height:34px;
+  background:linear-gradient(to bottom,var(--gold),transparent);
+  animation:scrollPulse 2.4s ease-in-out infinite;
+}
+@keyframes scrollPulse{0%,100%{transform:scaleY(1);opacity:.9}50%{transform:scaleY(.5);opacity:.22}}
+
+/* ══════════════ INTRO ══════════════ */
+.intro{padding:90px 24px 68px;max-width:600px;margin:0 auto;text-align:center}
+.eyebrow{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--burg);margin-bottom:20px}
+.intro-title{
+  font-family:'Cormorant Garamond',serif;font-size:clamp(1.9rem,5vw,2.9rem);
+  font-weight:400;line-height:1.27;color:var(--t1);margin-bottom:22px;
+}
+.intro-title em{font-style:italic;color:var(--burg)}
+.intro-lead{font-size:.99rem;color:var(--t2);font-weight:300;line-height:1.8;margin-bottom:10px}
+.intro-lead strong{color:var(--t1);font-weight:500}
+.ornament{display:flex;align-items:center;justify-content:center;gap:10px;margin:30px 0}
+.orn-l{flex:1;max-width:72px;height:1px;background:var(--br2)}
+.orn-g{color:var(--gold);font-size:14px}
+.intro-quote{
+  font-family:'Cormorant Garamond',serif;font-size:clamp(1.1rem,3vw,1.38rem);
+  font-style:italic;color:var(--burg);line-height:1.52;
+}
+
+/* ══════════════ GRID ══════════════ */
+.sec-exp{padding:16px 18px 100px;max-width:1120px;margin:0 auto}
+.sec-head{text-align:center;margin-bottom:52px}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(1.75rem,4.5vw,2.55rem);font-weight:400;line-height:1.18;color:var(--t1);margin-bottom:12px}
+.sec-sub{font-size:.94rem;color:var(--t3);font-style:italic;font-weight:300}
+
+.exp-grid{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:560px){.exp-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:880px){.exp-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* ── CARD ── */
+.exp-card{
+  background:var(--bgc);border-radius:var(--r2);overflow:hidden;
+  border:1px solid var(--br);box-shadow:var(--s2);cursor:pointer;
+  transition:transform .38s var(--expo),box-shadow .38s,opacity .32s,border-color .26s;
+  position:relative;
+}
+.exp-card:hover{transform:translateY(-7px) scale(1.008);box-shadow:var(--s3)}
+.exp-card:active{transform:translateY(-1px) scale(.992)}
+.exp-card.selected{border-color:var(--burg);box-shadow:0 0 0 2.5px var(--burg),var(--s3)}
+.exp-card.dimmed{opacity:.35;pointer-events:none;transform:none!important;filter:grayscale(.3)}
+
+/* Card image */
+.card-img-wrap{position:relative;height:218px;overflow:hidden}
+.card-img-wrap img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .6s var(--expo);
+  display:block;
+}
+.exp-card:hover .card-img-wrap img{transform:scale(1.06)}
+
+/* Fallback: beautiful gradient + emoji, shown when img fails */
+.card-fallback{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:8px;opacity:0;pointer-events:none;transition:opacity .2s;
+}
+.card-fallback.visible{opacity:1}
+.card-fallback-emoji{font-size:44px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.18))}
+.card-fallback-label{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+
+.card-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to bottom,transparent 30%,rgba(20,8,14,.45) 100%);
+}
+.card-sel-badge{
+  position:absolute;top:11px;right:11px;
+  background:var(--burg);color:#FDF9F5;border-radius:99px;padding:4px 11px;
+  font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  opacity:0;transform:translateY(-5px) scale(.88);
+  transition:opacity .26s,transform .26s var(--spring);pointer-events:none;
+}
+.exp-card.selected .card-sel-badge{opacity:1;transform:translateY(0) scale(1)}
+
+.card-body{padding:18px 19px 20px}
+.card-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:11px}
+.tag{
+  font-size:9px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+  padding:3px 9px;border-radius:99px;border:1px solid var(--br);
+  background:var(--bg2);color:var(--t2);
+}
+.tag-a{background:rgba(92,34,51,.08);color:var(--burg);border-color:rgba(92,34,51,.18)}
+[data-theme=dark] .tag{background:var(--champ2)}
+[data-theme=dark] .tag-a{background:rgba(194,104,138,.14)}
+
+.card-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:500;line-height:1.26;color:var(--t1);margin-bottom:5px}
+.card-loc{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--t3);font-weight:500;margin-bottom:9px}
+.card-loc svg{width:11px;height:11px;stroke:var(--burg);fill:none;stroke-width:2.2;flex-shrink:0}
+.card-desc{font-size:.83rem;color:var(--t2);line-height:1.66;font-weight:300;margin-bottom:15px}
+.btn-outline{
+  display:flex;align-items:center;justify-content:center;gap:6px;width:100%;
+  padding:12px 16px;background:transparent;color:var(--burg);
+  border:1.5px solid var(--burg);border-radius:99px;
+  font-size:12px;font-weight:600;letter-spacing:.04em;
+  transition:background .24s,color .24s,transform .18s;
+}
+.btn-outline:hover{background:var(--burg);color:#FDF9F5;transform:translateY(-1px)}
+.btn-outline svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.2}
+
+/* ══════════════ MODAL ══════════════ */
+.modal-bd{
+  position:fixed;inset:0;background:rgba(8,2,6,.62);
+  backdrop-filter:blur(10px) saturate(1.1);z-index:600;
+  opacity:0;visibility:hidden;transition:opacity .34s,visibility .34s;
+}
+.modal-bd.open{opacity:1;visibility:visible}
+
+.modal{
+  position:fixed;left:0;right:0;bottom:0;
+  background:var(--bg);border-radius:var(--r3) var(--r3) 0 0;
+  max-height:93svh;overflow-y:auto;z-index:601;
+  transform:translateY(100%);transition:transform .46s var(--expo);
+  overscroll-behavior:contain;
+}
+.modal-bd.open .modal{transform:translateY(0)}
+
+@media(min-width:768px){
+  .modal{
+    top:50%;bottom:auto;left:50%;right:auto;
+    width:min(650px,92vw);border-radius:var(--r2);max-height:88svh;
+    transform:translate(-50%,-46%) scale(.96);opacity:0;
+    transition:transform .46s var(--expo),opacity .34s;
+  }
+  .modal-bd.open .modal{transform:translate(-50%,-50%) scale(1);opacity:1}
+}
+
+.modal-handle{width:36px;height:4px;background:var(--br2);border-radius:99px;margin:13px auto 0}
+@media(min-width:768px){.modal-handle{display:none}}
+
+/* Modal image with fallback */
+.modal-img-wrap{
+  height:255px;overflow:hidden;
+  margin:13px 13px 0;border-radius:var(--r);
+  position:relative;
+}
+@media(min-width:768px){.modal-img-wrap{height:280px}}
+.modal-img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.modal-img-fallback{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;opacity:0;transition:opacity .2s;
+}
+.modal-img-fallback.visible{opacity:1}
+.modal-img-fallback-emoji{font-size:54px}
+
+.modal-body{padding:22px 22px 40px}
+@media(max-width:380px){.modal-body{padding:17px 15px 34px}}
+.modal-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:13px}
+.modal-title{font-family:'Playfair Display',serif;font-size:clamp(1.42rem,4.5vw,1.95rem);font-weight:500;line-height:1.2;color:var(--t1);margin-bottom:7px}
+.modal-loc{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--t3);font-weight:500;margin-bottom:18px}
+.modal-loc svg{width:12px;height:12px;stroke:var(--burg);fill:none;stroke-width:2.2}
+.modal-desc{font-size:.96rem;color:var(--t2);font-weight:300;line-height:1.76;margin-bottom:22px}
+
+.modal-sec-label{font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--burg);margin-bottom:11px}
+.inc-list{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+.inc-list li{display:flex;align-items:baseline;gap:9px;font-size:.87rem;color:var(--t2);line-height:1.5}
+.inc-list li::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:1px}
+
+.modal-suitable{background:var(--bg2);border-radius:var(--r);padding:13px 15px;margin-bottom:16px;border:1px solid var(--br)}
+.modal-suitable-label{font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--burg);margin-bottom:5px}
+.modal-suitable p{font-size:.85rem;color:var(--t2);font-style:italic;line-height:1.55}
+
+.modal-note{border-left:2.5px solid var(--gold);padding:9px 12px;font-size:.79rem;color:var(--t3);margin-bottom:20px;background:var(--bg2);border-radius:0 var(--r) var(--r) 0}
+
+.modal-actions{display:flex;flex-direction:column;gap:9px}
+.btn-confirm{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  padding:16px 22px;background:var(--burg);color:#FDF9F5;
+  border-radius:99px;font-size:13.5px;font-weight:600;letter-spacing:.04em;
+  box-shadow:0 8px 26px rgba(92,34,51,.28);
+  transition:background .26s,transform .22s var(--spring),box-shadow .26s;
+}
+.btn-confirm:hover{background:var(--burg2);transform:translateY(-2px);box-shadow:0 12px 38px rgba(92,34,51,.36)}
+.btn-confirm:active{transform:translateY(0)}
+.btn-confirm:disabled{opacity:.44;pointer-events:none}
+.btn-ghost{
+  display:flex;align-items:center;justify-content:center;gap:6px;width:100%;
+  padding:13px 22px;background:transparent;color:var(--t2);
+  border:1px solid var(--br2);border-radius:99px;
+  font-size:12.5px;font-weight:500;
+  transition:border-color .24s,color .24s,transform .18s;
+}
+.btn-ghost:hover{border-color:var(--t2);color:var(--t1);transform:translateY(-1px)}
+
+/* ══════════════ CONFIRM ══════════════ */
+.confirm-sec{
+  display:none;min-height:78svh;
+  flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:70px 24px 96px;position:relative;overflow:hidden;
+}
+.confirm-sec.show{display:flex}
+.confirm-glow{
+  position:absolute;width:560px;height:560px;border-radius:50%;pointer-events:none;
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  background:radial-gradient(circle,rgba(92,34,51,.07),transparent 64%);
+}
+.confirm-inner{position:relative;z-index:1;max-width:490px}
+.confirm-icon{font-size:46px;margin-bottom:22px;animation:bounceIn .65s var(--spring) both}
+@keyframes bounceIn{0%{opacity:0;transform:scale(.2)}55%{transform:scale(1.18)}80%{transform:scale(.94)}100%{opacity:1;transform:scale(1)}}
+.confirm-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.5rem,8vw,4.4rem);font-weight:300;line-height:1.05;
+  color:var(--t1);margin-bottom:4px;
+  animation:fadeUp .68s var(--expo) .12s both;
+}
+.confirm-title em{font-style:italic;color:var(--burg)}
+.confirm-sub{
+  font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-style:italic;
+  color:var(--t2);margin-bottom:40px;
+  animation:fadeUp .68s var(--expo) .22s both;
+}
+.confirm-card{
+  background:var(--bgc);border:1px solid var(--br);border-radius:var(--r2);
+  padding:26px;margin-bottom:26px;box-shadow:var(--s2);
+  animation:fadeUp .68s var(--expo) .30s both;
+  position:relative;overflow:hidden;
+}
+/* Shimmer top bar */
+.confirm-card::before{
+  content:'';display:block;height:2px;border-radius:1px;margin-bottom:18px;
+  background:linear-gradient(90deg,transparent,var(--gold),var(--burg),var(--gold),transparent);
+  background-size:200% 100%;animation:shimmer 2.8s linear infinite;
+}
+@keyframes shimmer{0%{background-position:200% center}100%{background-position:-200% center}}
+.confirm-card-label{font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--burg);margin-bottom:9px}
+.confirm-card-name{font-family:'Playfair Display',serif;font-size:1.32rem;font-weight:500;color:var(--t1);margin-bottom:4px;line-height:1.25}
+.confirm-card-loc{font-size:12px;color:var(--t3)}
+.confirm-msg{font-size:.97rem;color:var(--t2);font-weight:300;line-height:1.74;margin-bottom:16px;animation:fadeUp .68s var(--expo) .40s both}
+.confirm-closing{font-family:'Cormorant Garamond',serif;font-size:1.22rem;font-style:italic;color:var(--gold);animation:fadeUp .68s var(--expo) .50s both}
+
+/* ══════════════ FOOTER ══════════════ */
+.footer{padding:50px 24px 42px;text-align:center;border-top:1px solid var(--br)}
+.footer-quote{font-family:'Cormorant Garamond',serif;font-size:1.03rem;font-style:italic;color:var(--t3);max-width:330px;margin:0 auto 14px;line-height:1.62}
+.footer-mark{color:var(--burg);font-size:15px}
+
+/* ── KEYFRAMES ── */
+@keyframes fadeDown{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .52s var(--expo),transform .52s var(--expo)}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
 </head>
 <body>
 
-<!-- ── Theme Toggle ──────────────────────────────────────── -->
-<button class="theme-btn" id="themeBtn" aria-label="Cambia tema">
-  <svg id="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-  <svg id="icon-sun"  viewBox="0 0 24 24" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-  <span id="theme-lbl">Notte</span>
+<button id="themeBtn" aria-label="Cambia tema">
+  <svg id="ico-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  <svg id="ico-sun" viewBox="0 0 24 24" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+  <span id="ico-lbl">Notte</span>
 </button>
 
-<!-- ── Confetti canvas ───────────────────────────────────── -->
-<canvas id="c-confetti" aria-hidden="true"></canvas>
+<canvas id="confetti" aria-hidden="true"></canvas>
 
-<!-- ══════════════════════════════════════════════════════════
-     HERO
-═══════════════════════════════════════════════════════════ -->
+<!-- HERO -->
 <section class="hero" aria-label="Benvenuta">
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="hero-dots" aria-hidden="true"></div>
-
-  <!-- Stylised hills -->
-  <svg class="hero-hills" viewBox="0 0 1440 220" preserveAspectRatio="none"
-       xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <path fill="currentColor"
-      d="M0,170 C80,120 180,155 300,135 C420,115 500,155 640,138
-         C780,121 880,162 1020,145 C1160,128 1280,155 1440,138 L1440,220 L0,220Z"
-      opacity=".6"/>
-    <path fill="currentColor"
-      d="M0,195 C140,162 260,185 420,172 C580,159 700,190 880,178
-         C1060,166 1220,185 1440,174 L1440,220 L0,220Z"
-      opacity=".35"/>
+  <svg class="hero-hills" viewBox="0 0 1440 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path fill="currentColor" d="M0,158 C90,108 200,148 340,122 C480,96 570,148 710,130 C850,112 950,155 1090,135 C1230,115 1340,150 1440,134 L1440,200 L0,200Z" opacity=".5"/>
+    <path fill="currentColor" d="M0,178 C140,152 270,175 440,163 C610,151 730,178 920,168 C1110,158 1260,176 1440,165 L1440,200 L0,200Z" opacity=".28"/>
   </svg>
 
-  <div class="hero-body">
-    <div class="hero-badge">
-      <span class="hero-badge-dot"></span>
-      16 Maggio 2026 &nbsp;·&nbsp; 28 Anni
-    </div>
-
-    <h1 class="hero-title f-display">Buon compleanno,</h1>
-    <p class="hero-name f-display">Giulia.</p>
-
+  <div class="hero-inner">
+    <div class="hero-badge"><span class="badge-pip"></span>16 Maggio &nbsp;·&nbsp; 28 Anni</div>
+    <h1 class="hero-title fd">Happy Birthday,</h1>
+    <p class="hero-name fd">Giulia.</p>
     <div class="hero-rule" aria-hidden="true">
-      <span class="hero-rule-line"></span>
-      <span class="hero-rule-glyph">✦</span>
-      <span class="hero-rule-line"></span>
+      <span class="hrl"></span><span class="hrg">✦</span><span class="hrl"></span>
     </div>
-
     <p class="hero-sub">
-      Oggi compi 28 anni, e il tuo regalo è un'esperienza da scegliere
-      e vivere tra le colline più belle del Piemonte.
+      Oggi compi 28 anni.<br>
+      E invece di un semplice regalo, c'è un momento da vivere.<br>
+      Tra colline, vino, natura e bellezza — scegli l'esperienza che senti più tua.
     </p>
-
     <div class="hero-cta">
-      <a href="#esperienze" class="btn-primary" aria-label="Vai alle esperienze">
+      <a href="#esperienze" class="btn-primary" aria-label="Scopri le esperienze">
         Scegli la tua esperienza
         <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
       </a>
@@ -876,555 +445,478 @@
   </div>
 
   <div class="hero-scroll" aria-hidden="true">
-    <div class="hero-scroll-line"></div>
+    <div class="scroll-line"></div>
     <span>Scorri</span>
   </div>
 </section>
 
-<!-- ══════════════════════════════════════════════════════════
-     INTRO
-═══════════════════════════════════════════════════════════ -->
-<section class="intro" aria-label="Il tuo regalo">
-  <span class="label-chip">Il tuo regalo</span>
-
-  <h2 class="intro-title f-display">
-    Per il tuo compleanno<br>ho scelto qualcosa<br>da <em>vivere</em>.
+<!-- INTRO -->
+<section class="intro reveal" aria-label="Il tuo regalo">
+  <span class="eyebrow">Il tuo regalo</span>
+  <h2 class="intro-title fd">
+    Per il tuo compleanno<br>ho pensato a qualcosa<br>da <em>ricordare</em>.
   </h2>
-
-  <p class="intro-p">
-    Non un oggetto, non qualcosa da mettere in un cassetto.<br>
-    <strong>Un'esperienza speciale tra Langhe e Piemonte.</strong>
-  </p>
-  <p class="intro-p">
-    Colline, vigneti, sapori, silenzio, cavalli, benessere.<br>
-    Tutto quello che rende un momento degno di essere ricordato.
-  </p>
-
-  <div class="intro-ornament" aria-hidden="true">
-    <span class="intro-ornament-line"></span>
-    <span class="intro-ornament-glyph">✦</span>
-    <span class="intro-ornament-line"></span>
+  <p class="intro-lead">Non un oggetto, non qualcosa da mettere in un cassetto.<br>
+    <strong>Un'esperienza speciale, da vivere nelle Langhe.</strong></p>
+  <p class="intro-lead">Tra vigne, panorami, benessere e sapori piemontesi.</p>
+  <div class="ornament" aria-hidden="true">
+    <span class="orn-l"></span><span class="orn-g">✦</span><span class="orn-l"></span>
   </div>
-
-  <p class="intro-highlight">
-    Ora tocca a te scegliere quella che ti somiglia di più.
-  </p>
+  <p class="intro-quote">Adesso scegli quella che ti somiglia di più.</p>
 </section>
 
-<!-- ══════════════════════════════════════════════════════════
-     ESPERIENZE
-═══════════════════════════════════════════════════════════ -->
-<section class="section-exp" id="esperienze" aria-label="Le esperienze">
-  <div class="section-head">
-    <span class="label-chip">Sette esperienze</span>
-    <h2 class="section-head-title f-head">
-      Scegli quella che ti fa<br>brillare gli occhi
-    </h2>
-    <p class="section-head-sub">Un'esperienza pensata per essere ricordata</p>
+<!-- ESPERIENZE -->
+<section class="sec-exp" id="esperienze" aria-label="Le esperienze regalo">
+  <div class="sec-head reveal">
+    <span class="eyebrow">Sei esperienze</span>
+    <h2 class="sec-title fh">Scegli quella che ti fa<br>brillare gli occhi</h2>
+    <p class="sec-sub">Un'esperienza pensata per essere ricordata</p>
   </div>
-
-  <div class="exp-grid" id="exp-grid" role="list">
-    <!-- Cards injected by JS -->
-  </div>
+  <div class="exp-grid" id="exp-grid" role="list"></div>
 </section>
 
-<!-- ══════════════════════════════════════════════════════════
-     CONFIRMATION
-═══════════════════════════════════════════════════════════ -->
-<section class="confirm-section" id="confirm-section" aria-live="polite">
-  <div class="confirm-bg-glow" aria-hidden="true"></div>
+<!-- CONFERMA -->
+<section class="confirm-sec" id="confirm-sec" aria-live="polite">
+  <div class="confirm-glow" aria-hidden="true"></div>
   <div class="confirm-inner">
     <div class="confirm-icon" aria-hidden="true">✨</div>
-    <h2 class="confirm-title f-display">Scelta<br><em>Confermata</em></h2>
+    <h2 class="confirm-title fd">Scelta<br><em>Confermata</em></h2>
     <p class="confirm-sub">Il momento più bello inizia qui.</p>
-
     <div class="confirm-card">
       <p class="confirm-card-label">La tua esperienza scelta</p>
-      <h3 class="confirm-card-title" id="conf-title">—</h3>
-      <p class="confirm-card-loc"   id="conf-loc">—</p>
+      <h3 class="confirm-card-name" id="conf-name">—</h3>
+      <p class="confirm-card-loc" id="conf-loc">—</p>
     </div>
-
-    <p class="confirm-msg">
-      Il voucher per questa esperienza verrà inviato al tuo indirizzo email.<br>
-      Adesso non resta che viverla.
-    </p>
-    <p class="confirm-closing">
-      "Tra colline, sapori e momenti belli."
-    </p>
+    <p class="confirm-msg">Il voucher per questa esperienza verrà inviato al tuo indirizzo email.<br>Adesso non resta che viverla.</p>
+    <p class="confirm-closing">"Per il tuo compleanno, qualcosa da vivere davvero."</p>
   </div>
 </section>
 
-<!-- ══════════════════════════════════════════════════════════
-     FOOTER
-═══════════════════════════════════════════════════════════ -->
+<!-- FOOTER -->
 <footer class="footer" role="contentinfo">
-  <p class="footer-quote">
-    "Per i regali più belli non serve un pacchetto.<br>Basta il momento giusto."
-  </p>
-  <div class="footer-glyph" aria-hidden="true">♥</div>
+  <p class="footer-quote">"Per i regali più belli non serve un pacchetto. Basta il momento giusto."</p>
+  <div class="footer-mark" aria-hidden="true">♥</div>
 </footer>
 
-<!-- ══════════════════════════════════════════════════════════
-     MODAL
-═══════════════════════════════════════════════════════════ -->
-<div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title-text">
+<!-- MODAL -->
+<div class="modal-bd" id="modal-bd" role="dialog" aria-modal="true" aria-labelledby="m-title">
   <div class="modal" id="modal">
-    <div class="modal-drag" aria-hidden="true"></div>
+    <div class="modal-handle" aria-hidden="true"></div>
 
     <div class="modal-img-wrap">
-      <img class="modal-img" id="m-img" src="" alt="" loading="lazy">
+      <img id="m-img" src="" alt="" loading="lazy">
+      <div class="modal-img-fallback" id="m-img-fb">
+        <div class="modal-img-fallback-emoji" id="m-img-emoji"></div>
+      </div>
     </div>
 
     <div class="modal-body">
       <div class="modal-tags" id="m-tags"></div>
-      <h2 class="modal-title f-head" id="modal-title-text"></h2>
+      <h2 class="modal-title fh" id="m-title"></h2>
       <div class="modal-loc">
         <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
         <span id="m-loc"></span>
       </div>
       <p class="modal-desc" id="m-desc"></p>
 
-      <div class="modal-includes">
-        <p class="modal-section-label">Cosa è incluso</p>
-        <ul id="m-includes"></ul>
-      </div>
+      <p class="modal-sec-label">Cosa include</p>
+      <ul class="inc-list" id="m-inc"></ul>
 
       <div class="modal-suitable">
-        <p class="modal-section-label">Adatta a</p>
-        <p class="modal-suitable-text" id="m-suitable"></p>
+        <p class="modal-suitable-label">Adatta a</p>
+        <p id="m-suitable"></p>
       </div>
 
-      <div class="modal-note" id="m-note-wrap" style="display:none">
-        <span id="m-note"></span>
-      </div>
+      <div class="modal-note" id="m-note" style="display:none"></div>
 
       <div class="modal-actions">
-        <button class="btn-confirm" id="btn-confirm">
-          Scelgo questa esperienza&nbsp;✦
-        </button>
-        <button class="btn-ghost" id="btn-back">
-          ← Torna alle esperienze
-        </button>
+        <button class="btn-confirm" id="btn-ok">Scelgo questa esperienza &nbsp;✦</button>
+        <button class="btn-ghost" id="btn-back">← Torna alle esperienze</button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ══════════════════════════════════════════════════════════
-     JAVASCRIPT
-═══════════════════════════════════════════════════════════ -->
 <script>
-/* ── DATA ─────────────────────────────────────────────────── */
-const EXPERIENCES = [
+/* ═══════════ DATA ═══════════
+   Immagini: URL Unsplash verificati per soggetto corretto.
+   Ogni esperienza ha anche un gradiente fallback + emoji
+   nel caso l'immagine non si carichi.
+════════════════════════════ */
+const EXPS = [
   {
     id: 1,
-    title:    "Lezione di sushi e degustazione vini",
-    location: "La Morra, Piemonte",
-    tags:     ["Gusto", "Originale", "Vino"],
-    accent:   "Vino",
-    shortDesc:"Una cooking class diversa dal solito, dove il sushi incontra i vini delle Langhe in un'atmosfera intima e sorprendente.",
-    fullDesc: "Un'esperienza enogastronomica originale a La Morra che unisce una lezione pratica di sushi a una degustazione di vini della cantina. Si imparano preparazioni come hosomaki, temaki, uramaki e nigiri con ingredienti selezionati, per poi degustare le proprie creazioni in abbinamento a due vini iconici delle Langhe, accompagnati da piccoli piatti gourmet.",
+    title: "Lezione di sushi con degustazione vini nelle Langhe",
+    loc: "La Morra, Piemonte",
+    tags: ["Gusto","Vino","Cooking Class","Originale"],
+    accent: "Vino",
+    short: "Una cooking class sorprendente in cui il sushi incontra i vini delle Langhe, in un'atmosfera intima e speciale.",
+    full: "Un'esperienza enogastronomica originale a La Morra che unisce una lezione pratica di sushi a una degustazione di vini della cantina. Guidata da uno chef, l'attività permette di imparare a preparare riso, hosomaki, temaki, uramaki e nigiri con ingredienti selezionati. Al termine si degustano le proprie creazioni con piccoli accompagnamenti gourmet, dessert leggero e due vini iconici della cantina.",
     includes: [
       "Lezione pratica di sushi con chef",
-      "Preparazione di hosomaki, temaki, uramaki e nigiri",
-      "Degustazione del sushi realizzato",
-      "2 vini della cantina in abbinamento",
+      "Preparazione di hosomaki, temaki, uramaki, nigiri",
+      "Degustazione del sushi preparato",
+      "Degustazione di 2 vini della cantina",
       "Piccoli accompagnamenti gourmet",
       "Dessert leggero"
     ],
-    suitable: "Perfetta per chi ama le esperienze creative, il buon vino e i sapori insoliti.",
-    note: null,
-    img:   "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=900&q=80",
+    suitable: "Perfetta per chi ama le esperienze creative, il buon vino e gli abbinamenti insoliti.",
+    note: "Esperienza adatta a tutti.",
+    // Piatto di sushi fresco — foto Unsplash verificata
+    img: "https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=800&q=80&fit=crop",
+    fallbackGrad: "linear-gradient(135deg,#2A1520 0%,#4A2535 55%,#6A3A50 100%)",
     emoji: "🍣"
   },
   {
     id: 2,
-    title:    "Passeggiata con alpaca e picnic nelle Langhe",
-    location: "Lequio Tanaro, Piemonte",
-    tags:     ["Natura", "Relax", "Picnic"],
-    accent:   "Natura",
-    shortDesc:"Una passeggiata dolce tra i boschi in compagnia degli alpaca, seguita da un picnic piemontese immerso nella natura.",
-    fullDesc: "L'esperienza inizia con un momento introduttivo per conoscere gli alpaca, poi prosegue con una passeggiata di circa un'ora nei boschi adiacenti al podere, conducendo gli animali alla corda. Al termine è possibile visitare l'azienda agricola e concludere con un ricco picnic tra prodotti del territorio e un calice di vino.",
+    title: "Passeggiata con alpaca e picnic nelle Langhe",
+    loc: "Lequio Tanaro, Piemonte",
+    tags: ["Natura","Relax","Picnic","Animali"],
+    accent: "Natura",
+    short: "Una passeggiata dolce tra i boschi delle Langhe in compagnia degli alpaca, seguita da un picnic con prodotti del territorio.",
+    full: "L'esperienza inizia con un briefing per conoscere meglio il mondo degli alpaca e i propri compagni di passeggiata. Segue una camminata di circa un'ora nei boschi adiacenti al podere, conducendo gli alpaca alla corda tra profumi e silenzi di campagna. Al termine è possibile visitare l'azienda agricola, per poi concludere con un ricco picnic con salame, lardo, frittata, formaggio, pane fatto in casa e vino.",
     includes: [
       "Briefing iniziale sugli alpaca",
-      "Passeggiata con alpaca di circa 1 ora",
+      "Passeggiata di circa 1 ora con alpaca alla corda",
       "Guida accompagnatrice",
+      "Visita all'azienda agricola",
       "Picnic con prodotti tipici piemontesi",
-      "Vino incluso nel picnic"
+      "Vino incluso"
     ],
     suitable: "Ideale per chi ama gli animali, la natura e le esperienze rilassate e originali.",
-    note: null,
-    img:   "https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?w=900&q=80",
+    note: "Adatta anche ai bambini.",
+    // Alpaca in campo aperto — foto Unsplash di alpaca reali
+    img: "https://images.unsplash.com/photo-1591783015535-3cc69e1fc063?w=800&q=80&fit=crop",
+    fallbackGrad: "linear-gradient(135deg,#1A2D18 0%,#2E4A28 55%,#426038 100%)",
     emoji: "🦙"
   },
   {
     id: 3,
-    title:    "Passeggiata a cavallo e pranzo in agriturismo",
-    location: "Carentino, Alessandria",
-    tags:     ["Natura", "Cavalli", "Gusto"],
-    accent:   "Cavalli",
-    shortDesc:"Una passeggiata a cavallo tra campagna e silenzi del Monferrato, con pranzo finale in agriturismo.",
-    fullDesc: "Un'esperienza nel cuore del Monferrato in compagnia di una guida equestre, adatta anche come prima uscita a cavallo. Dopo una passeggiata di circa un'ora nella campagna aperta, l'esperienza continua a tavola: pranzo in agriturismo con ricette della tradizione piemontese preparate con i prodotti della casa.",
+    title: "Passeggiata a cavallo nel Monferrato con pranzo in agriturismo",
+    loc: "Carentino, Alessandria",
+    tags: ["Cavalli","Natura","Tradizione","Gusto"],
+    accent: "Cavalli",
+    short: "Una passeggiata a cavallo nella campagna del Monferrato che si conclude con un pranzo in agriturismo.",
+    full: "In compagnia di una guida equestre, si parte per una passeggiata a cavallo nel cuore del Monferrato, tra campagna profumata e paesaggi piemontesi autentici. L'attività dura circa un'ora ed è pensata anche come prima esperienza a cavallo. Al rientro, il regalo continua con un pranzo in agriturismo a base di ricette della tradizione piemontese.",
     includes: [
       "Guida equestre",
       "Passeggiata a cavallo di circa 1 ora",
-      "Pranzo in agriturismo con menù della tradizione"
+      "Pranzo in agriturismo",
+      "Menù della tradizione piemontese"
     ],
-    suitable: "Perfetta per chi desidera natura, autenticità e un'attività all'aria aperta con tocco gastronomico.",
-    note: "Esperienza facile, adatta da 14 anni in su.",
-    img:   "https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?w=900&q=80",
+    suitable: "Perfetta per chi desidera natura, autenticità e una giornata lenta all'aria aperta.",
+    note: "Livello facile, adatta da 14 anni in su.",
+    // Cavallo e cavaliere in paesaggio aperto
+    img: "https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=800&q=80&fit=crop",
+    fallbackGrad: "linear-gradient(135deg,#201510 0%,#3A2518 55%,#503520 100%)",
     emoji: "🐴"
   },
   {
     id: 4,
-    title:    "Cavallo, cantina e degustazione vini",
-    location: "Spigno Monferrato, Alessandria",
-    tags:     ["Cavalli", "Vino", "Panorami"],
-    accent:   "Vino",
-    shortDesc:"Tra vigneti, cavalli e calici: un'esperienza completa per chi ama il Piemonte più autentico.",
-    fullDesc: "Prima una passeggiata a cavallo tra i paesaggi sconfinati dell'Alto Monferrato, poi la visita a un'azienda vitivinicola di famiglia insieme a un enologo, con degustazione delle etichette della casa accompagnata da un tagliere di prodotti tipici. Un giorno che sa di Piemonte vero.",
+    title: "Percorso benessere, visita in cantina e pranzo degustazione nelle Langhe",
+    loc: "Castiglione Falletto, Cuneo",
+    tags: ["Benessere","Relax","Spa","Vino"],
+    accent: "Benessere",
+    short: "Una giornata elegante tra area benessere panoramica, visita in cantina e pranzo degustazione nelle Langhe UNESCO.",
+    full: "Un'esperienza raffinata nel cuore del Patrimonio UNESCO delle Langhe, all'interno di una cascina dedicata alla coltivazione di Barolo e Nebbiolo. La giornata include accesso all'area benessere con sauna, bagno turco, doccia emozionale, idromassaggio esterno panoramico e area relax con tisaneria. A seguire, visita guidata della cantina, brindisi con un calice di vino e pranzo degustazione con più portate e abbinamento vini.",
     includes: [
-      "Passeggiata a cavallo guidata",
-      "Guida equestre",
-      "Visita in azienda vitivinicola con enologo",
-      "Degustazione vini selezionati",
-      "Tagliere di prodotti tipici del territorio"
-    ],
-    suitable: "Ideale per chi ama vino, paesaggi e attività slow dal fascino autentico.",
-    note: "Esperienza facile, per maggiorenni.",
-    img:   "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&q=80",
-    emoji: "🍷"
-  },
-  {
-    id: 5,
-    title:    "Benessere, cantina e pranzo degustazione",
-    location: "Castiglione Falletto, Cuneo",
-    tags:     ["Benessere", "Spa", "Vino"],
-    accent:   "Benessere",
-    shortDesc:"Una giornata da staccare davvero: spa panoramica, visita in cantina e pranzo degustazione nel cuore delle Langhe.",
-    fullDesc: "Una giornata all'insegna del benessere e del gusto in una raffinata cascina tra le colline UNESCO delle Langhe. Inizia con l'area benessere: sauna, bagno turco, doccia emozionale, idromassaggio esterno con vista sui vigneti, area relax e tisaneria. Poi visita guidata in cantina e pranzo degustazione con abbinamento vini.",
-    includes: [
-      "Accesso completo all'area benessere",
+      "Ingresso all'area benessere",
       "Sauna e bagno turco",
       "Doccia emozionale",
       "Idromassaggio esterno panoramico",
       "Area relax con tisaneria",
       "Visita guidata della cantina",
-      "Calice di benvenuto",
+      "1 calice di vino",
       "Pranzo degustazione con più portate",
       "Abbinamento vini del territorio"
     ],
-    suitable: "Perfetta per chi sogna una giornata elegante, rilassante e super sensoriale.",
-    note: null,
-    img:   "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=900&q=80",
+    suitable: "Perfetta per chi sogna una giornata rilassante, sensoriale ed elegante nelle Langhe.",
+    note: "Esperienza nel cuore del Patrimonio UNESCO.",
+    // Spa / piscina esterna panoramica
+    img: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80&fit=crop",
+    fallbackGrad: "linear-gradient(135deg,#0E1E22 0%,#1A3035 55%,#264048 100%)",
     emoji: "🛁"
   },
   {
-    id: 6,
-    title:    "Pranzo, vini e cantina a La Morra",
-    location: "La Morra, Piemonte",
-    tags:     ["Gourmet", "Vino", "Langhe"],
-    accent:   "Gourmet",
-    shortDesc:"Un classico intramontabile tra le colline delle Langhe: visita in cantina, pranzo e degustazione vini.",
-    fullDesc: "Una proposta perfetta per vivere il fascino più autentico delle Langhe, con visita guidata in cantina, degustazione di vini pregiati e pranzo in una storica realtà del territorio vicino ad Alba e Barolo. Ogni portata racconta il paesaggio fuori dalla finestra.",
+    id: 5,
+    title: "Pranzo con degustazione vini e visita in cantina a La Morra",
+    loc: "La Morra, Piemonte",
+    tags: ["Wine","Gourmet","Langhe","Classic"],
+    accent: "Gourmet",
+    short: "Un'esperienza classica e intramontabile tra visita in cantina, pranzo e degustazione vini nel cuore delle Langhe.",
+    full: "Una proposta ideale per vivere il fascino più autentico del territorio piemontese vicino ad Alba e Barolo. L'esperienza include visita guidata della cantina, degustazione di vini pregiati e pranzo con piatti della tradizione, tra antipasti caldi e freddi e un primo fatto in casa a scelta.",
     includes: [
       "Visita guidata della cantina",
-      "Degustazione vini selezionati",
-      "Pranzo con menù del territorio"
+      "Degustazione vini pregiati del territorio",
+      "Pranzo con menù della tradizione",
+      "Antipasti caldi e freddi",
+      "Primo piatto a scelta"
     ],
-    suitable: "Ideale per chi ama il Piemonte classico, il buon vino e i piaceri della tavola.",
-    note: null,
-    img:   "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=900&q=80",
-    emoji: "🍾"
+    suitable: "Ideale per chi ama il Piemonte più classico, il buon vino e i piaceri della tavola.",
+    note: "Adatta a tutti. I minori non possono degustare vino.",
+    // Cantina con botti / calici di vino rosso
+    img: "https://images.unsplash.com/photo-1474172707729-00e0e2e7c7c3?w=800&q=80&fit=crop",
+    fallbackGrad: "linear-gradient(135deg,#200A0F 0%,#3A1020 55%,#521828 100%)",
+    emoji: "🍷"
   },
   {
-    id: 7,
-    title:    "Soggiorno in agriturismo e passeggiata a cavallo",
-    location: "Monferrato, Alessandria",
-    tags:     ["Soggiorno", "Natura", "Cavalli"],
-    accent:   "Soggiorno",
-    shortDesc:"Una fuga lenta tra colline piemontesi, agriturismo e passeggiata a cavallo.",
-    fullDesc: "Un soggiorno di una notte in agriturismo con vista sulle colline del Piemonte, arricchito da una passeggiata a cavallo di circa un'ora con guida equestre. Un'esperienza semplice e immersiva per staccare davvero: ritmi lenti, silenzi buoni, e la bellezza autentica del Monferrato.",
+    id: 6,
+    title: "Cena in vigna ad Alba con aperitivo e degustazione vini",
+    loc: "Alba, Piemonte",
+    tags: ["Romantico","Wine","Cena","Sunset"],
+    accent: "Romantico",
+    short: "Una serata tra filari, calici e cucina piemontese — visita in cantina, aperitivo e cena servita in vigna.",
+    full: "Un'esperienza dal taglio romantico e scenografico, ideale per una serata speciale nelle Langhe. Include accoglienza, visita guidata della cantina, aperitivo con degustazione di 5 vini selezionati e piccoli assaggi gastronomici, seguita da una cena servita in vigna con più portate della tradizione piemontese. Il tramonto tra i filari fa il resto.",
     includes: [
-      "1 notte in agriturismo con vista sulle colline",
-      "Passeggiata a cavallo di circa 1 ora",
-      "Guida equestre"
+      "Accoglienza e visita guidata della cantina",
+      "Aperitivo con piccoli assaggi gastronomici",
+      "Degustazione di 5 vini selezionati",
+      "Cena in vigna con più portate",
+      "Atmosfera romantica tra i filari al tramonto"
     ],
-    suitable: "Perfetta per chi sogna una mini fuga nel verde con ritmi lenti.",
-    note: "Esperienza facile, adatta da 14 anni in su.",
-    img:   "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=900&q=80",
-    emoji: "🌄"
+    suitable: "Perfetta per chi ama le atmosfere romantiche, il vino e le esperienze al tramonto.",
+    note: "Esperienza serale, molto scenografica.",
+    // Vigneto con tramonto / cena outdoor tra filari
+    img: "https://images.unsplash.com/photo-1474722883778-792e7990302f?w=800&q=80&fit=crop",
+    fallbackGrad: "linear-gradient(135deg,#1C0E06 0%,#3A1E0A 55%,#5A3010 100%)",
+    emoji: "🌅"
   }
 ];
 
-/* ── STATE ────────────────────────────────────────────────── */
-let selectedId  = null;
-let confirmed   = false;
-let activeModal = null;
-let darkMode    = false;
+/* ═══════════ STATE ═══════════ */
+let selId = null, confirmed = false, activeId = null, dark = false;
 
-/* ── THEME ────────────────────────────────────────────────── */
-const themeBtn  = document.getElementById('themeBtn');
-const iconMoon  = document.getElementById('icon-moon');
-const iconSun   = document.getElementById('icon-sun');
-const themeLbl  = document.getElementById('theme-lbl');
-
+/* ═══════════ THEME ═══════════ */
+const themeBtn = document.getElementById('themeBtn');
+const iMoon = document.getElementById('ico-moon');
+const iSun  = document.getElementById('ico-sun');
+const iLbl  = document.getElementById('ico-lbl');
 themeBtn.addEventListener('click', () => {
-  darkMode = !darkMode;
-  document.documentElement.setAttribute('data-theme', darkMode ? 'dark' : 'light');
-  iconMoon.style.display = darkMode ? 'none'  : '';
-  iconSun.style.display  = darkMode ? ''      : 'none';
-  themeLbl.textContent   = darkMode ? 'Giorno' : 'Notte';
+  dark = !dark;
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  iMoon.style.display = dark ? 'none' : '';
+  iSun.style.display  = dark ? '' : 'none';
+  iLbl.textContent    = dark ? 'Giorno' : 'Notte';
 });
 
-/* ── RENDER CARDS ─────────────────────────────────────────── */
+/* ═══════════ RENDER CARDS ═══════════ */
 function renderGrid() {
   const grid = document.getElementById('exp-grid');
   grid.innerHTML = '';
 
-  EXPERIENCES.forEach(exp => {
-    const isSelected = selectedId === exp.id;
-    const isDimmed   = confirmed && !isSelected;
+  EXPS.forEach((e, i) => {
+    const isSel = selId === e.id;
+    const dim   = confirmed && !isSel;
 
     const card = document.createElement('article');
-    card.className = [
-      'exp-card',
-      isSelected ? 'is-selected' : '',
-      isDimmed   ? 'is-dimmed'   : ''
-    ].join(' ');
-    card.setAttribute('role', 'listitem');
-    card.setAttribute('tabindex', isDimmed ? '-1' : '0');
-    card.setAttribute('aria-label', exp.title);
+    card.className = ['exp-card', isSel ? 'selected' : '', dim ? 'dimmed' : '', 'reveal'].join(' ');
+    card.setAttribute('role','listitem');
+    card.setAttribute('tabindex', dim ? '-1' : '0');
+    card.setAttribute('aria-label', e.title);
+    card.style.transitionDelay = `${i * 0.05}s`;
 
-    const tagsHTML = exp.tags.map(t =>
-      `<span class="tag ${t === exp.accent ? 'tag-a' : ''}">${t}</span>`
+    const tagsHTML = e.tags.map(t =>
+      `<span class="tag ${t === e.accent ? 'tag-a' : ''}">${t}</span>`
     ).join('');
 
     card.innerHTML = `
       <div class="card-img-wrap">
-        <img class="card-img" src="${exp.img}" alt="${exp.title}" loading="lazy"
-             onerror="this.style.display='none';this.parentElement.querySelector('.card-img-fallback').style.display='flex'">
-        <div class="card-img-fallback" style="background:var(--beige)">${exp.emoji}</div>
-        <div class="card-img-overlay"></div>
-        <div class="card-sel-pill" aria-hidden="true">Selezionata ✦</div>
+        <img
+          src="${e.img}"
+          alt="${e.title}"
+          loading="lazy"
+          decoding="async"
+        >
+        <div class="card-fallback" style="background:${e.fallbackGrad}">
+          <span class="card-fallback-emoji">${e.emoji}</span>
+          <span class="card-fallback-label">${e.tags[0]}</span>
+        </div>
+        <div class="card-overlay"></div>
+        <div class="card-sel-badge">Selezionata ✦</div>
       </div>
       <div class="card-body">
         <div class="card-tags">${tagsHTML}</div>
-        <h3 class="card-title f-head">${exp.title}</h3>
-        <p class="card-desc">${exp.shortDesc}</p>
-        <div class="card-meta">
+        <h3 class="card-title fh">${e.title}</h3>
+        <div class="card-loc">
           <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          ${exp.location}
+          ${e.loc}
         </div>
-        <button class="btn-outline" data-id="${exp.id}" aria-label="Scopri di più su ${exp.title}">
+        <p class="card-desc">${e.short}</p>
+        <button class="btn-outline" aria-label="Scopri di più su ${e.title}">
           Scopri di più
           <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </button>
-      </div>
-    `;
+      </div>`;
 
-    // Click on card body (not button)
-    card.addEventListener('click', (e) => {
-      if (!e.target.closest('.btn-outline') && !isDimmed) {
-        openModal(exp.id);
-      }
+    // Image error → show styled fallback
+    const img = card.querySelector('img');
+    const fb  = card.querySelector('.card-fallback');
+    img.addEventListener('error', () => {
+      img.style.display = 'none';
+      fb.classList.add('visible');
     });
-    card.addEventListener('keydown', (e) => {
-      if ((e.key === 'Enter' || e.key === ' ') && !isDimmed) {
-        e.preventDefault(); openModal(exp.id);
-      }
-    });
+    // Also handle already-broken images (cached 404)
+    if (img.complete && img.naturalWidth === 0) {
+      img.style.display = 'none';
+      fb.classList.add('visible');
+    }
 
-    // Click on button
-    const btn = card.querySelector('.btn-outline');
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      if (!isDimmed) openModal(exp.id);
+    card.addEventListener('click', ev => {
+      if (!ev.target.closest('.btn-outline') && !dim) openModal(e.id);
+    });
+    card.addEventListener('keydown', ev => {
+      if ((ev.key === 'Enter' || ev.key === ' ') && !dim) { ev.preventDefault(); openModal(e.id); }
+    });
+    card.querySelector('.btn-outline').addEventListener('click', ev => {
+      ev.stopPropagation(); if (!dim) openModal(e.id);
     });
 
     grid.appendChild(card);
+
+    // Observe for reveal
+    if (window._io) window._io.observe(card);
+    else card.classList.add('in');
   });
 }
 
-/* ── MODAL ────────────────────────────────────────────────── */
-const overlay     = document.getElementById('modal-overlay');
-const modal       = document.getElementById('modal');
-const btnConfirm  = document.getElementById('btn-confirm');
-const btnBack     = document.getElementById('btn-back');
+/* ═══════════ MODAL ═══════════ */
+const bd    = document.getElementById('modal-bd');
+const modal = document.getElementById('modal');
+const btnOk = document.getElementById('btn-ok');
+const btnBk = document.getElementById('btn-back');
 
 function openModal(id) {
-  const exp = EXPERIENCES.find(e => e.id === id);
-  if (!exp) return;
-  activeModal = id;
+  const e = EXPS.find(x => x.id === id);
+  if (!e) return;
+  activeId = id;
 
-  document.getElementById('m-img').src        = exp.img;
-  document.getElementById('m-img').alt        = exp.title;
-  document.getElementById('modal-title-text').textContent = exp.title;
-  document.getElementById('m-loc').textContent  = exp.location;
-  document.getElementById('m-desc').textContent = exp.fullDesc;
-  document.getElementById('m-suitable').textContent = exp.suitable;
+  // Image
+  const mImg = document.getElementById('m-img');
+  const mFb  = document.getElementById('m-img-fb');
+  mImg.style.display = '';
+  mFb.classList.remove('visible');
+  mImg.src = e.img;
+  mImg.alt = e.title;
+  document.getElementById('m-img-emoji').textContent = e.emoji;
+  mFb.style.background = e.fallbackGrad;
 
-  document.getElementById('m-tags').innerHTML = exp.tags.map(t =>
-    `<span class="tag ${t === exp.accent ? 'tag-a' : ''}">${t}</span>`
+  mImg.onerror = () => {
+    mImg.style.display = 'none';
+    mFb.classList.add('visible');
+  };
+
+  document.getElementById('m-title').textContent   = e.title;
+  document.getElementById('m-loc').textContent     = e.loc;
+  document.getElementById('m-desc').textContent    = e.full;
+  document.getElementById('m-suitable').textContent = e.suitable;
+
+  document.getElementById('m-tags').innerHTML = e.tags.map(t =>
+    `<span class="tag ${t === e.accent ? 'tag-a' : ''}">${t}</span>`
   ).join('');
 
-  document.getElementById('m-includes').innerHTML = exp.includes
+  document.getElementById('m-inc').innerHTML = e.includes
     .map(i => `<li>${i}</li>`).join('');
 
-  const noteWrap = document.getElementById('m-note-wrap');
-  if (exp.note) {
-    document.getElementById('m-note').textContent = exp.note;
-    noteWrap.style.display = 'block';
-  } else {
-    noteWrap.style.display = 'none';
-  }
+  const note = document.getElementById('m-note');
+  if (e.note) { note.textContent = e.note; note.style.display = ''; }
+  else          note.style.display = 'none';
 
-  if (confirmed) {
-    btnConfirm.disabled = true;
-    btnConfirm.textContent = 'Esperienza già confermata';
-  } else {
-    btnConfirm.disabled = false;
-    btnConfirm.innerHTML = 'Scelgo questa esperienza&nbsp;✦';
-  }
+  btnOk.disabled = confirmed;
+  btnOk.innerHTML = confirmed ? 'Esperienza già confermata' : 'Scelgo questa esperienza &nbsp;✦';
 
-  overlay.classList.add('open');
+  bd.classList.add('open');
   document.body.style.overflow = 'hidden';
   modal.scrollTop = 0;
-
-  // Focus trap
-  setTimeout(() => btnBack.focus(), 50);
+  setTimeout(() => btnBk.focus(), 55);
 }
 
 function closeModal() {
-  overlay.classList.remove('open');
+  bd.classList.remove('open');
   document.body.style.overflow = '';
-  activeModal = null;
+  activeId = null;
 }
 
-overlay.addEventListener('click', (e) => {
-  if (e.target === overlay) closeModal();
-});
-btnBack.addEventListener('click', closeModal);
-
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal();
+bd.addEventListener('click', ev => { if (ev.target === bd) closeModal(); });
+btnBk.addEventListener('click', closeModal);
+document.addEventListener('keydown', ev => {
+  if (ev.key === 'Escape' && bd.classList.contains('open')) closeModal();
 });
 
-btnConfirm.addEventListener('click', () => {
-  if (confirmed || !activeModal) return;
-  selectedId = activeModal;
-  confirmed  = true;
+btnOk.addEventListener('click', () => {
+  if (confirmed || !activeId) return;
+  selId = activeId;
+  confirmed = true;
   closeModal();
-  setTimeout(() => {
-    renderGrid();
-    showConfirmation();
-  }, 340);
+  setTimeout(() => { renderGrid(); showConfirm(); }, 360);
 });
 
-/* ── CONFIRMATION ─────────────────────────────────────────── */
-function showConfirmation() {
-  const exp = EXPERIENCES.find(e => e.id === selectedId);
-  if (!exp) return;
+/* ═══════════ CONFIRM ═══════════ */
+function showConfirm() {
+  const e = EXPS.find(x => x.id === selId);
+  if (!e) return;
+  document.getElementById('conf-name').textContent = e.title;
+  document.getElementById('conf-loc').textContent  = e.loc;
 
-  document.getElementById('conf-title').textContent = exp.title;
-  document.getElementById('conf-loc').textContent   = exp.location;
-
-  const section = document.getElementById('confirm-section');
-  section.classList.add('visible');
-
-  setTimeout(() => {
-    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }, 80);
-
-  setTimeout(launchConfetti, 460);
+  const sec = document.getElementById('confirm-sec');
+  sec.classList.add('show');
+  setTimeout(() => sec.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+  setTimeout(launchConfetti, 500);
 }
 
-/* ── CONFETTI ─────────────────────────────────────────────── */
+/* ═══════════ CONFETTI ═══════════ */
 function launchConfetti() {
-  const canvas = document.getElementById('c-confetti');
-  const ctx    = canvas.getContext('2d');
-  canvas.width  = window.innerWidth;
-  canvas.height = window.innerHeight;
-  canvas.style.display = 'block';
+  const cv  = document.getElementById('confetti');
+  const ctx = cv.getContext('2d');
+  cv.width = innerWidth; cv.height = innerHeight;
+  cv.style.display = 'block';
 
-  const COLORS = ['#8B3A52','#C2A47E','#7A8C6E','#D4BC9A','#D5C6B4','#6B2D3E','#9BAE8E'];
-  const parts  = Array.from({ length: 130 }, () => ({
-    x:    Math.random() * canvas.width,
-    y:    -20 - Math.random() * 140,
-    size: Math.random() * 9 + 3,
-    color: COLORS[Math.floor(Math.random() * COLORS.length)],
-    vx:   (Math.random() - .5) * 3.2,
-    vy:   Math.random() * 4.5 + 2,
-    rot:  Math.random() * 360,
-    rspd: (Math.random() - .5) * 7,
-    op:   1,
-    shape: Math.random() > .45 ? 'rect' : 'circle'
+  const PAL = ['#5C2233','#B8935A','#6E7F65','#D4BC9A','#9B4060','#8FA382','#7A3047'];
+  const pts = Array.from({ length: 120 }, () => ({
+    x:  Math.random() * cv.width,
+    y:  -10 - Math.random() * 130,
+    s:  Math.random() * 8 + 3,
+    c:  PAL[Math.floor(Math.random() * PAL.length)],
+    vx: (Math.random() - .5) * 2.8,
+    vy: Math.random() * 4 + 1.8,
+    r:  Math.random() * 360,
+    rs: (Math.random() - .5) * 5.5,
+    op: 1,
+    rect: Math.random() > .4
   }));
 
-  let frame = 0;
-  function tick() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    parts.forEach(p => {
-      p.x   += p.vx;
-      p.y   += p.vy;
-      p.rot += p.rspd;
-      p.vy  += .055; // gravity
-      if (p.y > canvas.height + 30) p.op = Math.max(0, p.op - .04);
-
+  let f = 0;
+  (function tick() {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    pts.forEach(p => {
+      p.x += p.vx; p.y += p.vy; p.r += p.rs; p.vy += .048;
+      if (p.y > cv.height + 15) p.op = Math.max(0, p.op - .045);
       ctx.save();
       ctx.globalAlpha = Math.max(0, p.op);
       ctx.translate(p.x, p.y);
-      ctx.rotate(p.rot * Math.PI / 180);
-      ctx.fillStyle = p.color;
-      if (p.shape === 'rect') {
-        ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
-      } else {
-        ctx.beginPath();
-        ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
-        ctx.fill();
-      }
+      ctx.rotate(p.r * Math.PI / 180);
+      ctx.fillStyle = p.c;
+      if (p.rect) ctx.fillRect(-p.s/2, -p.s/4, p.s, p.s/2);
+      else { ctx.beginPath(); ctx.arc(0, 0, p.s/2, 0, Math.PI*2); ctx.fill(); }
       ctx.restore();
     });
-
-    frame++;
-    if (frame < 200) requestAnimationFrame(tick);
-    else {
-      canvas.style.display = 'none';
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-    }
-  }
-  requestAnimationFrame(tick);
+    if (++f < 180) requestAnimationFrame(tick);
+    else { cv.style.display = 'none'; ctx.clearRect(0, 0, cv.width, cv.height); }
+  })();
 }
 
-/* ── INTERSECTION OBSERVER (fade in cards) ────────────────── */
+/* ═══════════ INTERSECTION OBSERVER ═══════════ */
 if ('IntersectionObserver' in window) {
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.style.opacity   = '1';
-        entry.target.style.transform = 'translateY(0)';
-        io.unobserve(entry.target);
-      }
+  window._io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add('in'); window._io.unobserve(en.target); }
     });
-  }, { threshold: 0.08 });
+  }, { threshold: .09 });
 
-  // We'll observe after render
-  window._io = io;
+  document.querySelectorAll('.reveal').forEach(el => window._io.observe(el));
 }
 
-/* ── INIT ─────────────────────────────────────────────────── */
+/* ═══════════ INIT ═══════════ */
 renderGrid();
-
-// Observe cards after render
-if (window._io) {
-  document.querySelectorAll('.exp-card').forEach((card, i) => {
-    card.style.opacity   = '0';
-    card.style.transform = 'translateY(24px)';
-    card.style.transition = `opacity .55s ease ${i * 0.07}s, transform .55s var(--ease-out-expo) ${i * 0.07}s, box-shadow .4s ease, border-color .3s ease`;
-    window._io.observe(card);
-  });
-}
 </script>
-
 </body>
 </html>
